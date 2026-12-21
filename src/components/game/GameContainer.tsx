@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
-import { Trophy, RotateCcw, Zap, Volume2, VolumeX, Languages, Moon, Sun, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, MousePointer2 } from 'lucide-react';
+import { Trophy, RotateCcw, Zap, Volume2, VolumeX, Languages, Moon, Sun, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, MousePointer2, AlertCircle } from 'lucide-react';
 import { t, Language } from '@/lib/i18n';
 import { getRandomFact } from '@/lib/facts';
 import { synth } from '@/lib/audio-synth';
@@ -38,7 +38,7 @@ const LEVELS: LevelDef[] = [
     targets: [{ x: 4, y: 1 }],
   },
   {
-    // Level 2: The Corner Turn
+    // Level 2: The Corner Turn (Deadlock Prone)
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
@@ -104,7 +104,7 @@ export default function GameContainer() {
   const [isDark, setIsDark] = useState(false);
   const [lang, setLang] = useState<Language>('en');
   const [fact, setFact] = useState<string | null>(null);
-  const [feedback, setFeedback] = useState<'SUCCESS' | 'ERROR' | null>(null);
+  const [feedback, setFeedback] = useState<'SUCCESS' | 'ERROR' | 'STUCK' | null>(null);
 
   const currentLevel = useMemo(() => LEVELS[levelIndex % LEVELS.length], [levelIndex]);
 
@@ -143,6 +143,7 @@ export default function GameContainer() {
     setMoves(0);
     setGameState('PLAYING');
     setFact(null);
+    setFeedback(null);
   }, []);
 
   const checkWin = useCallback((currentBoxes: Point[]) => {
@@ -151,8 +152,28 @@ export default function GameContainer() {
     );
   }, [currentLevel]);
 
+  const checkDeadlock = useCallback((currentBoxes: Point[]) => {
+    // A simple deadlock detection for Sokoban:
+    // A level is deadlocked if any box is in a corner (non-target)
+    return currentBoxes.some(box => {
+      const isOnTarget = currentLevel.targets.some(t => t.x === box.x && t.y === box.y);
+      if (isOnTarget) return false;
+
+      const up = currentLevel.map[box.y - 1]?.[box.x] === 'WALL';
+      const down = currentLevel.map[box.y + 1]?.[box.x] === 'WALL';
+      const left = currentLevel.map[box.y]?.[box.x - 1] === 'WALL';
+      const right = currentLevel.map[box.y]?.[box.x + 1] === 'WALL';
+
+      // If the box is in a corner of walls, it's stuck.
+      if ((up && left) || (up && right) || (down && left) || (down && right)) {
+        return true;
+      }
+      return false;
+    });
+  }, [currentLevel]);
+
   const move = useCallback((dx: number, dy: number) => {
-    if (gameState !== 'PLAYING') return;
+    if (gameState !== 'PLAYING' || feedback === 'STUCK') return;
 
     const newX = playerPos.x + dx;
     const newY = playerPos.y + dy;
@@ -204,6 +225,12 @@ export default function GameContainer() {
             platformSDK.reportScore(moves);
           }
         }, 500);
+      } else if (checkDeadlock(newBoxes)) {
+        playSound('wrong');
+        setFeedback('STUCK');
+        setTimeout(() => {
+          startLevel(levelIndex);
+        }, 1000);
       }
       return;
     }
@@ -211,7 +238,7 @@ export default function GameContainer() {
     setPlayerPos({ x: newX, y: newY });
     setMoves(m => m + 1);
     playSound('move');
-  }, [playerPos, boxes, currentLevel, gameState, checkWin, levelIndex, startLevel, lang, playSound, moves]);
+  }, [playerPos, boxes, currentLevel, gameState, checkWin, checkDeadlock, levelIndex, startLevel, lang, playSound, moves, feedback]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -294,15 +321,26 @@ export default function GameContainer() {
       )}
 
       {gameState === 'PLAYING' && (
-        <div className={`flex-1 w-full flex flex-col items-center justify-center gap-8 ${feedback === 'ERROR' ? 'game-shake' : ''}`}>
+        <div className={`flex-1 w-full flex flex-col items-center justify-center gap-8 ${feedback === 'ERROR' || feedback === 'STUCK' ? 'game-shake' : ''}`}>
           <div 
-            className="grid gap-1 bg-white/20 dark:bg-white/5 p-2 rounded-2xl border border-white/40 shadow-2xl"
+            className="grid gap-1 bg-white/20 dark:bg-white/5 p-2 rounded-2xl border border-white/40 shadow-2xl relative"
             style={{ 
               gridTemplateColumns: `repeat(${currentLevel.map[0].length}, 1fr)`,
               width: 'min(90vw, 450px)',
               aspectRatio: `${currentLevel.map[0].length} / ${currentLevel.map.length}`,
             }}
           >
+            {feedback === 'STUCK' && (
+              <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/60 backdrop-blur-sm rounded-2xl animate-in fade-in duration-300">
+                <div className="bg-white dark:bg-black p-4 rounded-2xl shadow-2xl flex flex-col items-center gap-2 border-2 border-destructive">
+                   <AlertCircle className="w-8 h-8 text-destructive animate-bounce" />
+                   <p className="text-sm font-black uppercase tracking-tighter text-destructive">
+                     {lang === 'en' ? 'STUCK! RESETTING...' : 'ЗАШЛИ В ТУПИК!'}
+                   </p>
+                </div>
+              </div>
+            )}
+
             {currentLevel.map.map((row, y) => 
               row.map((tile, x) => {
                 const isPlayer = playerPos.x === x && playerPos.y === y;
@@ -372,4 +410,3 @@ export default function GameContainer() {
     </div>
   );
 }
-

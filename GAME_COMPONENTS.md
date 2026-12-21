@@ -14,6 +14,7 @@ The central orchestrator of the application. It handles the entire lifecycle of 
 ### Level Logic
 - **Verified Solvability**: Every level in the `LEVELS` array has been manually verified for solvability.
 - **Push Mechanism**: The `move` function calculates if a box is in front of the player and checks the space behind the box for obstacles (Walls or other Boxes).
+- **Deadlock Detection**: After every push, the game checks if any box has entered a "Deadlock" state (pushed into a non-target corner). If detected, the level automatically resets.
 - **Win Condition**: Triggered when every target coordinate in the map matches a coordinate in the current boxes array.
 
 ## 🔊 2. Audio Synthesizer (`src/lib/audio-synth.ts`)
