@@ -20,10 +20,15 @@ interface Point {
 interface LevelDef {
   map: TileType[][];
   playerStart: Point;
-  boxes: Point[];
+  boxes: Point[]; // These are the Red Bricks
   targets: Point[];
 }
 
+/**
+ * EDIT LEVELS HERE
+ * x: horizontal position (from left)
+ * y: vertical position (from top)
+ */
 const LEVELS: LevelDef[] = [
   {
     // Level 1: The Basics (Straight Push)
@@ -33,7 +38,7 @@ const LEVELS: LevelDef[] = [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
     playerStart: { x: 1, y: 1 },
-    boxes: [{ x: 2, y: 1 }],
+    boxes: [{ x: 2, y: 1 }], // Red Brick position
     targets: [{ x: 4, y: 1 }],
   },
   {
@@ -46,7 +51,7 @@ const LEVELS: LevelDef[] = [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
     playerStart: { x: 1, y: 1 },
-    boxes: [{ x: 3, y: 3 }],
+    boxes: [{ x: 3, y: 3 }], // Red Brick position
     targets: [{ x: 1, y: 3 }],
   },
   {
@@ -59,7 +64,7 @@ const LEVELS: LevelDef[] = [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
     playerStart: { x: 3, y: 2 },
-    boxes: [{ x: 2, y: 1 }, { x: 4, y: 1 }],
+    boxes: [{ x: 2, y: 1 }, { x: 4, y: 1 }], // Red Bricks positions
     targets: [{ x: 1, y: 1 }, { x: 5, y: 1 }],
   },
   {
