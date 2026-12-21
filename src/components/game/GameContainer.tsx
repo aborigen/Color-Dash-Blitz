@@ -1,9 +1,8 @@
-
 "use client"
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
-import { Trophy, RotateCcw, Zap, Volume2, VolumeX, Languages, Moon, Sun, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, MousePointer2, AlertCircle } from 'lucide-react';
+import { Trophy, RotateCcw, Zap, Volume2, VolumeX, Languages, Moon, Sun, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, MousePointer2, AlertCircle, Layers } from 'lucide-react';
 import { t, Language } from '@/lib/i18n';
 import { getRandomFact } from '@/lib/facts';
 import { synth } from '@/lib/audio-synth';
@@ -270,9 +269,15 @@ export default function GameContainer() {
             </Button>
           )}
           {gameState === 'PLAYING' && (
-            <div className="bg-white/70 dark:bg-white/10 backdrop-blur-md px-4 py-2 rounded-2xl shadow-xl flex items-center gap-3 border border-primary/20">
-              <Zap className="w-4 h-4 text-primary" />
-              <span className="text-lg font-black tabular-nums">{moves}</span>
+            <div className="flex gap-2">
+              <div className="bg-white/70 dark:bg-white/10 backdrop-blur-md px-3 py-2 rounded-2xl shadow-xl flex items-center gap-2 border border-primary/20">
+                <Layers className="w-4 h-4 text-secondary" />
+                <span className="text-sm font-black uppercase tracking-tighter">{t(lang, 'level')} {levelIndex + 1}</span>
+              </div>
+              <div className="bg-white/70 dark:bg-white/10 backdrop-blur-md px-3 py-2 rounded-2xl shadow-xl flex items-center gap-2 border border-primary/20">
+                <Zap className="w-4 h-4 text-primary" />
+                <span className="text-sm font-black tabular-nums">{moves}</span>
+              </div>
             </div>
           )}
         </div>
@@ -399,7 +404,7 @@ export default function GameContainer() {
               </div>
             )}
           </div>
-          <Button onClick={() => setGameState('START')} className="h-16 px-10 text-xl font-black bg-primary rounded-2xl shadow-[0_6px_0_rgb(185,28,28)] active:translate-y-1 active:shadow-none transition-all">
+          <Button onClick={() => { setGameState('START'); setLevelIndex(0); }} className="h-16 px-10 text-xl font-black bg-primary rounded-2xl shadow-[0_6px_0_rgb(185,28,28)] active:translate-y-1 active:shadow-none transition-all">
             {t(lang, 'mainMenu')}
           </Button>
         </div>
