@@ -337,7 +337,8 @@ export default function GameContainer() {
     <div className="flex flex-col items-center justify-between h-[100dvh] w-full p-4 relative overflow-hidden bg-background select-none transition-colors duration-500">
       <div className="absolute top-0 left-0 w-full h-full bg-blur-dot opacity-[0.03] pointer-events-none" />
       
-      <div className="w-full flex justify-between items-center z-20 max-w-4xl mx-auto">
+      {/* Header Bar */}
+      <div className="w-full flex justify-between items-center z-20 max-w-5xl mx-auto mb-2">
         <div className="flex gap-2">
           {(gameState === 'START' || gameState === 'LEVEL_SELECT') && (
             <Button variant="ghost" size="sm" onClick={() => setLang(l => l === 'en' ? 'ru' : 'en')} className="rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md h-9 px-4 shadow-xl border border-white/20 font-bold text-xs flex gap-2 uppercase">
@@ -367,154 +368,168 @@ export default function GameContainer() {
         </div>
       </div>
 
-      {gameState === 'START' && (
-        <div className="flex flex-col items-center justify-center flex-1 w-full gap-8 animate-in fade-in zoom-in-95 duration-700">
-          <div className="relative text-center">
-             <div className="absolute -inset-6 bg-gradient-to-r from-primary/30 to-secondary/30 rounded-[3rem] blur-2xl opacity-40 animate-pulse"></div>
-             <div className="relative bg-white/70 dark:bg-white/5 backdrop-blur-xl p-10 rounded-[2.5rem] shadow-2xl border border-white/40">
-               <h1 className="text-5xl sm:text-7xl font-black text-foreground mb-1 tracking-tighter leading-none uppercase italic">
-                 COLOR PUSH<br /><span className="text-secondary">BLITZ</span>
-               </h1>
-               <p className="text-xs text-muted-foreground font-black uppercase tracking-[0.25em] mt-4">Logic • Strategy • Reflexes</p>
-             </div>
-          </div>
-          
-          <div className="flex flex-col items-center gap-4 w-full max-w-xs">
-            <Button onClick={() => startLevel(0)} className="w-full h-20 text-2xl font-black bg-primary rounded-[2rem] shadow-[0_8px_0_rgb(185,28,28)] active:translate-y-2 active:shadow-none transition-all">
-              {t(lang, 'playNow')}
-            </Button>
-            <Button variant="outline" onClick={() => setGameState('LEVEL_SELECT')} className="w-full h-14 text-lg font-black rounded-2xl border-2 border-primary/20 bg-white/50 backdrop-blur-sm">
-              {t(lang, 'selectLevel')}
-            </Button>
+      {/* Main Content Area */}
+      <div className="flex-1 w-full flex flex-col items-center justify-center overflow-hidden">
+        
+        {gameState === 'START' && (
+          <div className="flex flex-col landscape:flex-row items-center justify-center w-full gap-8 landscape:gap-16 animate-in fade-in zoom-in-95 duration-700 max-w-5xl">
+            <div className="relative text-center">
+               <div className="absolute -inset-6 bg-gradient-to-r from-primary/30 to-secondary/30 rounded-[3rem] blur-2xl opacity-40 animate-pulse"></div>
+               <div className="relative bg-white/70 dark:bg-white/5 backdrop-blur-xl p-8 sm:p-10 rounded-[2.5rem] shadow-2xl border border-white/40">
+                 <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-foreground mb-1 tracking-tighter leading-none uppercase italic">
+                   COLOR PUSH<br /><span className="text-secondary">BLITZ</span>
+                 </h1>
+                 <p className="text-[10px] sm:text-xs text-muted-foreground font-black uppercase tracking-[0.25em] mt-4">Logic • Strategy • Reflexes</p>
+               </div>
+            </div>
             
-            <div className="bg-white/30 dark:bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/20 text-center mt-4">
-              <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-2 flex items-center justify-center gap-2">
-                <MousePointer2 className="w-4 h-4" /> {lang === 'en' ? 'How to play' : 'Как играть'}
-              </p>
-              <p className="text-xs text-foreground leading-relaxed">
-                {lang === 'en' 
-                  ? 'Push the colored blocks onto the matching target zones. Use arrow keys or touch buttons to move.' 
-                  : 'Толкайте цветные блоки на соответствующие цели. Используйте стрелки или кнопки для перемещения.'}
-              </p>
+            <div className="flex flex-col items-center gap-4 w-full max-w-xs">
+              <Button onClick={() => startLevel(levelIndex)} className="w-full h-16 sm:h-20 text-xl sm:text-2xl font-black bg-primary rounded-[2rem] shadow-[0_8px_0_rgb(185,28,28)] active:translate-y-2 active:shadow-none transition-all">
+                {t(lang, 'playNow')}
+              </Button>
+              <Button variant="outline" onClick={() => setGameState('LEVEL_SELECT')} className="w-full h-12 sm:h-14 text-lg font-black rounded-2xl border-2 border-primary/20 bg-white/50 backdrop-blur-sm">
+                {t(lang, 'selectLevel')}
+              </Button>
+              
+              <div className="bg-white/30 dark:bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/20 text-center mt-2 landscape:mt-0">
+                <p className="text-[10px] sm:text-sm font-bold uppercase tracking-widest text-muted-foreground mb-1 flex items-center justify-center gap-2">
+                  <MousePointer2 className="w-3 h-3 sm:w-4 sm:h-4" /> {lang === 'en' ? 'How to play' : 'Как играть'}
+                </p>
+                <p className="text-[10px] sm:text-xs text-foreground leading-tight sm:leading-relaxed">
+                  {lang === 'en' 
+                    ? 'Push colored blocks onto matching zones. Use arrows or touch to move.' 
+                    : 'Толкайте блоки на цели. Используйте стрелки или сенсор.'}
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {gameState === 'LEVEL_SELECT' && (
-        <div className="flex flex-col items-center justify-center flex-1 w-full gap-8 animate-in fade-in slide-in-from-bottom-8 duration-500">
-           <div className="text-center">
-             <h2 className="text-4xl font-black italic uppercase tracking-tighter mb-6">{t(lang, 'selectLevel')}</h2>
-             <div className="grid grid-cols-5 gap-3 max-w-sm mx-auto">
-               {LEVELS.map((_, idx) => (
-                 <Button 
-                    key={idx} 
-                    onClick={() => startLevel(idx)}
-                    className="w-14 h-14 rounded-2xl text-xl font-black bg-white dark:bg-white/10 text-foreground border-2 border-primary/10 shadow-lg hover:bg-primary hover:text-white transition-all"
-                  >
-                   {idx + 1}
-                 </Button>
-               ))}
+        {gameState === 'LEVEL_SELECT' && (
+          <div className="flex flex-col items-center justify-center w-full gap-6 animate-in fade-in slide-in-from-bottom-8 duration-500">
+             <div className="text-center">
+               <h2 className="text-3xl sm:text-4xl font-black italic uppercase tracking-tighter mb-4">{t(lang, 'selectLevel')}</h2>
+               <div className="grid grid-cols-5 gap-2 sm:gap-3 max-w-sm mx-auto p-2">
+                 {LEVELS.map((_, idx) => (
+                   <Button 
+                      key={idx} 
+                      onClick={() => startLevel(idx)}
+                      className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl text-lg sm:text-xl font-black bg-white dark:bg-white/10 text-foreground border-2 border-primary/10 shadow-lg hover:bg-primary hover:text-white transition-all"
+                    >
+                     {idx + 1}
+                   </Button>
+                 ))}
+               </div>
              </div>
-           </div>
-           <Button variant="ghost" onClick={() => setGameState('START')} className="flex gap-2 font-bold">
-              <ArrowLeft className="w-4 h-4" /> {t(lang, 'back')}
-           </Button>
-        </div>
-      )}
+             <Button variant="ghost" onClick={() => setGameState('START')} className="flex gap-2 font-bold h-10">
+                <ArrowLeft className="w-4 h-4" /> {t(lang, 'back')}
+             </Button>
+          </div>
+        )}
 
-      {gameState === 'PLAYING' && (
-        <div className={`flex-1 w-full flex flex-col items-center justify-center gap-8 ${feedback === 'ERROR' || feedback === 'STUCK' ? 'game-shake' : ''}`}>
-          <div 
-            className="grid gap-1 bg-white/20 dark:bg-white/5 p-2 rounded-2xl border border-white/40 shadow-2xl relative"
-            style={{ 
-              gridTemplateColumns: `repeat(${currentLevel.map[0].length}, 1fr)`,
-              width: 'min(90vw, 450px)',
-              aspectRatio: `${currentLevel.map[0].length} / ${currentLevel.map.length}`,
-            }}
-          >
-            {feedback === 'STUCK' && (
-              <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/60 backdrop-blur-sm rounded-2xl animate-in fade-in duration-300">
-                <div className="bg-white dark:bg-black p-4 rounded-2xl shadow-2xl flex flex-col items-center gap-2 border-2 border-destructive">
-                   <AlertCircle className="w-8 h-8 text-destructive animate-bounce" />
-                   <p className="text-sm font-black uppercase tracking-tighter text-destructive">
-                     {lang === 'en' ? 'STUCK! RESETTING...' : 'ЗАШЛИ В ТУПИК!'}
-                   </p>
-                </div>
-              </div>
-            )}
-
-            {currentLevel.map.map((row, y) => 
-              row.map((tile, x) => {
-                const isPlayer = playerPos.x === x && playerPos.y === y;
-                const boxIndex = boxes.findIndex(b => b.x === x && b.y === y);
-                const isBox = boxIndex !== -1;
-                const isTarget = tile === 'TARGET';
-
-                return (
-                  <div 
-                    key={`${x}-${y}`} 
-                    className={`relative rounded-lg flex items-center justify-center transition-all duration-200 ${
-                      tile === 'WALL' 
-                        ? 'bg-slate-300 dark:bg-slate-700 shadow-inner' 
-                        : 'bg-white/30 dark:bg-black/20'
-                    } ${isTarget ? 'border-2 border-secondary/50 border-dashed bg-secondary/5' : ''}`}
-                  >
-                    {isTarget && !isBox && <div className="w-3 h-3 rounded-full bg-secondary/40 animate-pulse" />}
-                    {isBox && (
-                      <div className={`w-4/5 h-4/5 rounded-xl shadow-lg transition-transform ${isTarget ? 'bg-secondary' : 'bg-primary'} animate-in zoom-in-50 duration-300 flex items-center justify-center`}>
-                         <div className="w-1/2 h-1/2 border-2 border-white/30 rounded-md" />
-                      </div>
-                    )}
-                    {isPlayer && (
-                      <div className="w-4/5 h-4/5 bg-foreground rounded-full shadow-xl flex items-center justify-center animate-in zoom-in-75 duration-200 z-10">
-                        <Zap className="w-1/2 h-1/2 text-background fill-current" />
-                      </div>
-                    )}
+        {gameState === 'PLAYING' && (
+          <div className={`flex flex-col landscape:flex-row items-center justify-center gap-8 landscape:gap-16 w-full max-w-6xl transition-all ${feedback === 'ERROR' || feedback === 'STUCK' ? 'game-shake' : ''}`}>
+            {/* The Game Grid */}
+            <div 
+              className="grid gap-1 bg-white/20 dark:bg-white/5 p-2 rounded-2xl border border-white/40 shadow-2xl relative"
+              style={{ 
+                gridTemplateColumns: `repeat(${currentLevel.map[0].length}, 1fr)`,
+                width: 'min(90vw, 420px, 80vh)',
+                aspectRatio: `${currentLevel.map[0].length} / ${currentLevel.map.length}`,
+              }}
+            >
+              {feedback === 'STUCK' && (
+                <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/60 backdrop-blur-sm rounded-2xl animate-in fade-in duration-300">
+                  <div className="bg-white dark:bg-black p-4 rounded-2xl shadow-2xl flex flex-col items-center gap-2 border-2 border-destructive">
+                     <AlertCircle className="w-8 h-8 text-destructive animate-bounce" />
+                     <p className="text-sm font-black uppercase tracking-tighter text-destructive">
+                       {lang === 'en' ? 'STUCK! RESETTING...' : 'ЗАШЛИ В ТУПИК!'}
+                     </p>
                   </div>
-                );
-              })
-            )}
-          </div>
+                </div>
+              )}
 
-          <div className="grid grid-cols-3 gap-3">
-            <div />
-            <Button variant="secondary" onClick={() => move(0, -1)} className="h-14 w-14 rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronUp /></Button>
-            <div />
-            <Button variant="secondary" onClick={() => move(-1, 0)} className="h-14 w-14 rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronLeft /></Button>
-            <Button variant="secondary" onClick={() => move(0, 1)} className="h-14 w-14 rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronDown /></Button>
-            <Button variant="secondary" onClick={() => move(1, 0)} className="h-14 w-14 rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronRight /></Button>
-          </div>
+              {currentLevel.map.map((row, y) => 
+                row.map((tile, x) => {
+                  const isPlayer = playerPos.x === x && playerPos.y === y;
+                  const boxIndex = boxes.findIndex(b => b.x === x && b.y === y);
+                  const isBox = boxIndex !== -1;
+                  const isTarget = tile === 'TARGET';
 
-          <div className="flex gap-2">
-            <Button variant="outline" onClick={() => startLevel(levelIndex)} className="rounded-full flex gap-2 border-2 px-6">
-              <RotateCcw className="w-4 h-4" /> {t(lang, 'reset')}
-            </Button>
-            <Button variant="ghost" onClick={() => setGameState('START')} className="rounded-full flex gap-2 px-6">
+                  return (
+                    <div 
+                      key={`${x}-${y}`} 
+                      className={`relative rounded-md sm:rounded-lg flex items-center justify-center transition-all duration-200 ${
+                        tile === 'WALL' 
+                          ? 'bg-slate-300 dark:bg-slate-700 shadow-inner' 
+                          : 'bg-white/30 dark:bg-black/20'
+                      } ${isTarget ? 'border-2 border-secondary/50 border-dashed bg-secondary/5' : ''}`}
+                    >
+                      {isTarget && !isBox && <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-secondary/40 animate-pulse" />}
+                      {isBox && (
+                        <div className={`w-4/5 h-4/5 rounded-lg sm:rounded-xl shadow-lg transition-transform ${isTarget ? 'bg-secondary' : 'bg-primary'} animate-in zoom-in-50 duration-300 flex items-center justify-center`}>
+                           <div className="w-1/2 h-1/2 border-2 border-white/30 rounded-md" />
+                        </div>
+                      )}
+                      {isPlayer && (
+                        <div className="w-4/5 h-4/5 bg-foreground rounded-full shadow-xl flex items-center justify-center animate-in zoom-in-75 duration-200 z-10">
+                          <Zap className="w-1/2 h-1/2 text-background fill-current" />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Controls Side */}
+            <div className="flex flex-col items-center gap-6">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                <div />
+                <Button variant="secondary" onClick={() => move(0, -1)} className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronUp /></Button>
+                <div />
+                <Button variant="secondary" onClick={() => move(-1, 0)} className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronLeft /></Button>
+                <Button variant="secondary" onClick={() => move(0, 1)} className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronDown /></Button>
+                <Button variant="secondary" onClick={() => move(1, 0)} className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronRight /></Button>
+              </div>
+
+              <div className="flex gap-2">
+                <Button variant="outline" onClick={() => startLevel(levelIndex)} className="rounded-full flex gap-2 border-2 px-6 h-10">
+                  <RotateCcw className="w-4 h-4" /> {t(lang, 'reset')}
+                </Button>
+                <Button variant="ghost" onClick={() => setGameState('START')} className="rounded-full flex gap-2 px-6 h-10">
+                  {t(lang, 'mainMenu')}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {gameState === 'GAMEOVER' && (
+          <div className="flex flex-col items-center justify-center w-full gap-8 animate-in fade-in slide-in-from-bottom-12 duration-700">
+            <div className="bg-white/80 dark:bg-white/5 backdrop-blur-xl p-8 rounded-[2.5rem] shadow-2xl border-t-8 border-primary text-center max-w-sm">
+              <h2 className="text-3xl font-black mb-2 uppercase italic">{t(lang, 'blitzOver')}</h2>
+              <p className="text-xl font-medium text-muted-foreground mb-4">
+                {lang === 'en' ? 'Master of Puzzles!' : 'Мастер Головоломок!'}
+              </p>
+              {fact && (
+                <div className="p-4 bg-secondary/10 rounded-2xl border border-secondary/20 italic text-sm">
+                  "{fact}"
+                </div>
+              )}
+            </div>
+            <Button onClick={() => { setGameState('START'); setLevelIndex(0); }} className="h-16 px-10 text-xl font-black bg-primary rounded-2xl shadow-[0_6px_0_rgb(185,28,28)] active:translate-y-1 active:shadow-none transition-all">
               {t(lang, 'mainMenu')}
             </Button>
           </div>
-        </div>
-      )}
+        )}
 
-      {gameState === 'GAMEOVER' && (
-        <div className="flex flex-col items-center justify-center flex-1 w-full gap-8 animate-in fade-in slide-in-from-bottom-12 duration-700">
-          <div className="bg-white/80 dark:bg-white/5 backdrop-blur-xl p-8 rounded-[2.5rem] shadow-2xl border-t-8 border-primary text-center">
-            <h2 className="text-3xl font-black mb-2 uppercase italic">{t(lang, 'blitzOver')}</h2>
-            <p className="text-xl font-medium text-muted-foreground mb-4">
-              {lang === 'en' ? 'Master of Puzzles!' : 'Мастер Головоломок!'}
-            </p>
-            {fact && (
-              <div className="max-w-xs p-4 bg-secondary/10 rounded-2xl border border-secondary/20 italic text-sm">
-                "{fact}"
-              </div>
-            )}
-          </div>
-          <Button onClick={() => { setGameState('START'); setLevelIndex(0); }} className="h-16 px-10 text-xl font-black bg-primary rounded-2xl shadow-[0_6px_0_rgb(185,28,28)] active:translate-y-1 active:shadow-none transition-all">
-            {t(lang, 'mainMenu')}
-          </Button>
-        </div>
-      )}
+      </div>
+
+      {/* Footer Branding (Hidden in small landscape to save space) */}
+      <div className="w-full flex justify-center py-2 landscape:hidden">
+         <p className="text-[10px] font-black uppercase tracking-[0.5em] opacity-20">Color Push Blitz</p>
+      </div>
     </div>
   );
 }
