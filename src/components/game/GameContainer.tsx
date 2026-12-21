@@ -1,14 +1,15 @@
+
 "use client"
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
-import { Trophy, RotateCcw, Zap, Volume2, VolumeX, Languages, Moon, Sun, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, MousePointer2, AlertCircle, Layers } from 'lucide-react';
+import { Trophy, RotateCcw, Zap, Volume2, VolumeX, Languages, Moon, Sun, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, MousePointer2, AlertCircle, Layers, ArrowLeft } from 'lucide-react';
 import { t, Language } from '@/lib/i18n';
 import { getRandomFact } from '@/lib/facts';
 import { synth } from '@/lib/audio-synth';
 import { platformSDK } from '@/lib/platform-sdk';
 
-type GameState = 'START' | 'PLAYING' | 'GAMEOVER';
+type GameState = 'START' | 'LEVEL_SELECT' | 'PLAYING' | 'GAMEOVER';
 
 type TileType = 'WALL' | 'FLOOR' | 'TARGET';
 
@@ -93,7 +94,7 @@ const LEVELS: LevelDef[] = [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
     playerStart: { x: 1, y: 1 },
-    boxes: [{ x: 3, y: 1 }],
+    boxes: [{ x: 3, y: 2 }],
     targets: [{ x: 3, y: 3 }],
   },
   {
@@ -214,6 +215,7 @@ export default function GameContainer() {
     setPlayerPos({ ...lvl.playerStart });
     setBoxes(lvl.boxes.map(b => ({ ...b })));
     setMoves(0);
+    setLevelIndex(idx);
     setGameState('PLAYING');
     setFact(null);
     setFeedback(null);
@@ -337,7 +339,7 @@ export default function GameContainer() {
       
       <div className="w-full flex justify-between items-center z-20 max-w-4xl mx-auto">
         <div className="flex gap-2">
-          {gameState === 'START' && (
+          {(gameState === 'START' || gameState === 'LEVEL_SELECT') && (
             <Button variant="ghost" size="sm" onClick={() => setLang(l => l === 'en' ? 'ru' : 'en')} className="rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md h-9 px-4 shadow-xl border border-white/20 font-bold text-xs flex gap-2 uppercase">
               <Languages className="w-4 h-4 text-secondary" /> {lang}
             </Button>
@@ -377,12 +379,15 @@ export default function GameContainer() {
              </div>
           </div>
           
-          <div className="flex flex-col items-center gap-6">
-            <Button onClick={() => startLevel(0)} className="h-20 px-12 text-2xl font-black bg-primary rounded-[2rem] shadow-[0_8px_0_rgb(185,28,28)] active:translate-y-2 active:shadow-none transition-all">
+          <div className="flex flex-col items-center gap-4 w-full max-w-xs">
+            <Button onClick={() => startLevel(0)} className="w-full h-20 text-2xl font-black bg-primary rounded-[2rem] shadow-[0_8px_0_rgb(185,28,28)] active:translate-y-2 active:shadow-none transition-all">
               {t(lang, 'playNow')}
             </Button>
+            <Button variant="outline" onClick={() => setGameState('LEVEL_SELECT')} className="w-full h-14 text-lg font-black rounded-2xl border-2 border-primary/20 bg-white/50 backdrop-blur-sm">
+              {t(lang, 'selectLevel')}
+            </Button>
             
-            <div className="bg-white/30 dark:bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/20 text-center max-w-xs">
+            <div className="bg-white/30 dark:bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/20 text-center mt-4">
               <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-2 flex items-center justify-center gap-2">
                 <MousePointer2 className="w-4 h-4" /> {lang === 'en' ? 'How to play' : 'Как играть'}
               </p>
@@ -393,6 +398,28 @@ export default function GameContainer() {
               </p>
             </div>
           </div>
+        </div>
+      )}
+
+      {gameState === 'LEVEL_SELECT' && (
+        <div className="flex flex-col items-center justify-center flex-1 w-full gap-8 animate-in fade-in slide-in-from-bottom-8 duration-500">
+           <div className="text-center">
+             <h2 className="text-4xl font-black italic uppercase tracking-tighter mb-6">{t(lang, 'selectLevel')}</h2>
+             <div className="grid grid-cols-5 gap-3 max-w-sm mx-auto">
+               {LEVELS.map((_, idx) => (
+                 <Button 
+                    key={idx} 
+                    onClick={() => startLevel(idx)}
+                    className="w-14 h-14 rounded-2xl text-xl font-black bg-white dark:bg-white/10 text-foreground border-2 border-primary/10 shadow-lg hover:bg-primary hover:text-white transition-all"
+                  >
+                   {idx + 1}
+                 </Button>
+               ))}
+             </div>
+           </div>
+           <Button variant="ghost" onClick={() => setGameState('START')} className="flex gap-2 font-bold">
+              <ArrowLeft className="w-4 h-4" /> {t(lang, 'back')}
+           </Button>
         </div>
       )}
 
@@ -459,9 +486,14 @@ export default function GameContainer() {
             <Button variant="secondary" onClick={() => move(1, 0)} className="h-14 w-14 rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronRight /></Button>
           </div>
 
-          <Button variant="outline" onClick={() => startLevel(levelIndex)} className="rounded-full flex gap-2 border-2 px-6">
-            <RotateCcw className="w-4 h-4" /> {lang === 'en' ? 'Reset Level' : 'Сбросить'}
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={() => startLevel(levelIndex)} className="rounded-full flex gap-2 border-2 px-6">
+              <RotateCcw className="w-4 h-4" /> {t(lang, 'reset')}
+            </Button>
+            <Button variant="ghost" onClick={() => setGameState('START')} className="rounded-full flex gap-2 px-6">
+              {t(lang, 'mainMenu')}
+            </Button>
+          </div>
         </div>
       )}
 
