@@ -37,7 +37,7 @@ const LEVELS: LevelDef[] = [
     targets: [{ x: 4, y: 1 }],
   },
   {
-    // Level 2: Around the Bend (Navigation Required)
+    // Level 2: Around the Bend
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
@@ -90,6 +90,75 @@ const LEVELS: LevelDef[] = [
     playerStart: { x: 1, y: 1 },
     boxes: [{ x: 3, y: 1 }],
     targets: [{ x: 3, y: 3 }],
+  },
+  {
+    // Level 6: The Corner Shop
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'TARGET', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 1 },
+    boxes: [{ x: 2, y: 2 }, { x: 3, y: 2 }],
+    targets: [{ x: 3, y: 1 }, { x: 2, y: 3 }],
+  },
+  {
+    // Level 7: Bridge Crossing
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'WALL', 'WALL', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 1 },
+    boxes: [{ x: 3, y: 1 }, { x: 4, y: 1 }],
+    targets: [{ x: 1, y: 3 }, { x: 6, y: 3 }],
+  },
+  {
+    // Level 8: Central Hub
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'TARGET', 'FLOOR', 'TARGET', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'WALL', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'TARGET', 'FLOOR', 'TARGET', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 3, y: 1 },
+    boxes: [{ x: 2, y: 3 }, { x: 4, y: 3 }, { x: 3, y: 2 }, { x: 3, y: 4 }],
+    targets: [{ x: 2, y: 2 }, { x: 4, y: 2 }, { x: 2, y: 4 }, { x: 4, y: 4 }],
+  },
+  {
+    // Level 9: Narrow Passage
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'TARGET', 'FLOOR', 'WALL', 'FLOOR', 'TARGET', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'WALL', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 2 },
+    boxes: [{ x: 2, y: 2 }, { x: 4, y: 2 }],
+    targets: [{ x: 1, y: 1 }, { x: 5, y: 1 }],
+  },
+  {
+    // Level 10: Grand Finale
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'FLOOR', 'FLOOR', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'FLOOR', 'FLOOR', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 3 },
+    boxes: [{ x: 3, y: 3 }, { x: 4, y: 3 }, { x: 3, y: 1 }, { x: 4, y: 5 }],
+    targets: [{ x: 1, y: 1 }, { x: 6, y: 1 }, { x: 1, y: 5 }, { x: 6, y: 5 }],
   }
 ];
 
