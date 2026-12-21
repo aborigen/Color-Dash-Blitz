@@ -27,7 +27,7 @@ interface LevelDef {
 
 const LEVELS: LevelDef[] = [
   {
-    // Level 1: The Gateway (Simple push)
+    // Level 1: The Basics (Straight Push)
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
@@ -38,44 +38,59 @@ const LEVELS: LevelDef[] = [
     targets: [{ x: 4, y: 1 }],
   },
   {
-    // Level 2: The Logic Turn
+    // Level 2: The Corner Turn
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
-      ['WALL', 'FLOOR', 'WALL', 'TARGET', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
     playerStart: { x: 1, y: 1 },
     boxes: [{ x: 2, y: 1 }],
-    targets: [{ x: 3, y: 2 }],
+    targets: [{ x: 3, y: 3 }],
   },
   {
-    // Level 3: Dual Strategy
+    // Level 3: Dual Targets
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
-      ['WALL', 'FLOOR', 'FLOOR', 'WALL', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
-    playerStart: { x: 3, y: 3 },
+    playerStart: { x: 3, y: 2 },
     boxes: [{ x: 2, y: 1 }, { x: 4, y: 1 }],
     targets: [{ x: 1, y: 1 }, { x: 5, y: 1 }],
   },
   {
-    // Level 4: The Corridor
+    // Level 4: The Obstacle Course
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'WALL', 'FLOOR', 'FLOOR', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
-      ['WALL', 'FLOOR', 'WALL', 'TARGET', 'WALL', 'FLOOR', 'WALL'],
-      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
-      ['WALL', 'FLOOR', 'WALL', 'TARGET', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'TARGET', 'WALL', 'FLOOR', 'WALL', 'TARGET', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
-    playerStart: { x: 1, y: 3 },
-    boxes: [{ x: 2, y: 2 }, { x: 2, y: 4 }],
-    targets: [{ x: 3, y: 2 }, { x: 3, y: 4 }],
+    playerStart: { x: 3, y: 4 },
+    boxes: [{ x: 1, y: 2 }, { x: 5, y: 2 }],
+    targets: [{ x: 1, y: 3 }, { x: 5, y: 3 }],
+  },
+  {
+    // Level 5: The Masterpiece
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'FLOOR', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'TARGET', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'FLOOR', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 1 },
+    boxes: [{ x: 3, y: 1 }],
+    targets: [{ x: 3, y: 3 }],
   }
 ];
 
@@ -357,3 +372,4 @@ export default function GameContainer() {
     </div>
   );
 }
+
