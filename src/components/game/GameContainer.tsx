@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
-import { Trophy, RotateCcw, Info, Zap, Volume2, VolumeX, Languages, Moon, Sun, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, MousePointer2 } from 'lucide-react';
+import { Trophy, RotateCcw, Zap, Volume2, VolumeX, Languages, Moon, Sun, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, MousePointer2 } from 'lucide-react';
 import { t, Language } from '@/lib/i18n';
 import { getRandomFact } from '@/lib/facts';
 import { synth } from '@/lib/audio-synth';
@@ -27,7 +27,7 @@ interface LevelDef {
 
 const LEVELS: LevelDef[] = [
   {
-    // Level 1: Simple Push Right
+    // Level 1: The Gateway (Simple push)
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
@@ -38,20 +38,32 @@ const LEVELS: LevelDef[] = [
     targets: [{ x: 4, y: 1 }],
   },
   {
-    // Level 2: Two Boxes
+    // Level 2: The Logic Turn
     map: [
-      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
-      ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
-      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
-      ['WALL', 'FLOOR', 'FLOOR', 'TARGET', 'FLOOR', 'WALL'],
-      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'TARGET', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
-    playerStart: { x: 2, y: 2 },
-    boxes: [{ x: 3, y: 1 }, { x: 2, y: 3 }],
-    targets: [{ x: 1, y: 1 }, { x: 3, y: 3 }],
+    playerStart: { x: 1, y: 1 },
+    boxes: [{ x: 2, y: 1 }],
+    targets: [{ x: 3, y: 2 }],
   },
   {
-    // Level 3: The Corridor
+    // Level 3: Dual Strategy
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'WALL', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 3, y: 3 },
+    boxes: [{ x: 2, y: 1 }, { x: 4, y: 1 }],
+    targets: [{ x: 1, y: 1 }, { x: 5, y: 1 }],
+  },
+  {
+    // Level 4: The Corridor
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
@@ -62,7 +74,7 @@ const LEVELS: LevelDef[] = [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
     playerStart: { x: 1, y: 3 },
-    boxes: [{ x: 3, y: 1 }, { x: 3, y: 5 }],
+    boxes: [{ x: 2, y: 2 }, { x: 2, y: 4 }],
     targets: [{ x: 3, y: 2 }, { x: 3, y: 4 }],
   }
 ];
@@ -102,17 +114,7 @@ export default function GameContainer() {
         case 'wrong': synth.playWrong(); break;
         case 'start': synth.playStart(); break;
         case 'gameover': synth.playGameOver(); break;
-        case 'move': 
-          const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.frequency.setValueAtTime(150, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.05);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.05);
-          break;
+        case 'move': synth.playMove(); break;
       }
     } catch (e) {
       console.warn('Audio play failed', e);
@@ -140,10 +142,8 @@ export default function GameContainer() {
     const newX = playerPos.x + dx;
     const newY = playerPos.y + dy;
 
-    // Boundary check
     if (newY < 0 || newY >= currentLevel.map.length || newX < 0 || newX >= currentLevel.map[0].length) return;
 
-    // Wall check
     if (currentLevel.map[newY][newX] === 'WALL') {
       setFeedback('ERROR');
       setTimeout(() => setFeedback(null), 200);
@@ -151,13 +151,11 @@ export default function GameContainer() {
       return;
     }
 
-    // Box check
     const boxIndex = boxes.findIndex(b => b.x === newX && b.y === newY);
     if (boxIndex !== -1) {
       const nextBoxX = newX + dx;
       const nextBoxY = newY + dy;
 
-      // Can push box?
       const isWall = currentLevel.map[nextBoxY]?.[nextBoxX] === 'WALL';
       const isAnotherBox = boxes.some(b => b.x === nextBoxX && b.y === nextBoxY);
 
@@ -168,7 +166,6 @@ export default function GameContainer() {
         return;
       }
 
-      // Push box
       const newBoxes = [...boxes];
       newBoxes[boxIndex] = { x: nextBoxX, y: nextBoxY };
       
@@ -196,7 +193,6 @@ export default function GameContainer() {
       return;
     }
 
-    // Move to floor/target
     setPlayerPos({ x: newX, y: newY });
     setMoves(m => m + 1);
     playSound('move');
@@ -223,19 +219,14 @@ export default function GameContainer() {
     return () => window.removeEventListener('keydown', handleKey);
   }, [move]);
 
-  const toggleMute = () => setIsMuted(prev => !prev);
-  const toggleDark = () => setIsDark(prev => !prev);
-  const toggleLanguage = () => setLang(prev => prev === 'en' ? 'ru' : 'en');
-
   return (
     <div className="flex flex-col items-center justify-between h-[100dvh] w-full p-4 relative overflow-hidden bg-background select-none transition-colors duration-500">
       <div className="absolute top-0 left-0 w-full h-full bg-blur-dot opacity-[0.03] pointer-events-none" />
       
-      {/* HUD Header */}
       <div className="w-full flex justify-between items-center z-20 max-w-4xl mx-auto">
         <div className="flex gap-2">
           {gameState === 'START' && (
-            <Button variant="ghost" size="sm" onClick={toggleLanguage} className="rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md h-9 px-4 shadow-xl border border-white/20 font-bold text-xs flex gap-2 uppercase">
+            <Button variant="ghost" size="sm" onClick={() => setLang(l => l === 'en' ? 'ru' : 'en')} className="rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md h-9 px-4 shadow-xl border border-white/20 font-bold text-xs flex gap-2 uppercase">
               <Languages className="w-4 h-4 text-secondary" /> {lang}
             </Button>
           )}
@@ -247,10 +238,10 @@ export default function GameContainer() {
           )}
         </div>
         <div className="flex gap-2">
-          <Button variant="ghost" size="icon" onClick={toggleDark} className="rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md h-9 w-9 shadow-xl border border-white/20">
+          <Button variant="ghost" size="icon" onClick={() => setIsDark(!isDark)} className="rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md h-9 w-9 shadow-xl border border-white/20">
             {isDark ? <Sun className="w-4 h-4 text-yellow-500" /> : <Moon className="w-4 h-4 text-slate-700" />}
           </Button>
-          <Button variant="ghost" size="icon" onClick={toggleMute} className="rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md h-9 w-9 shadow-xl border border-white/20">
+          <Button variant="ghost" size="icon" onClick={() => setIsMuted(!isMuted)} className="rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md h-9 w-9 shadow-xl border border-white/20">
             {isMuted ? <VolumeX className="w-4 h-4 text-muted-foreground" /> : <Volume2 className="w-4 h-4 text-primary" />}
           </Button>
         </div>
@@ -289,7 +280,6 @@ export default function GameContainer() {
 
       {gameState === 'PLAYING' && (
         <div className={`flex-1 w-full flex flex-col items-center justify-center gap-8 ${feedback === 'ERROR' ? 'game-shake' : ''}`}>
-          {/* Game Grid */}
           <div 
             className="grid gap-1 bg-white/20 dark:bg-white/5 p-2 rounded-2xl border border-white/40 shadow-2xl"
             style={{ 
@@ -331,7 +321,6 @@ export default function GameContainer() {
             )}
           </div>
 
-          {/* Controls for Mobile */}
           <div className="grid grid-cols-3 gap-3">
             <div />
             <Button variant="secondary" onClick={() => move(0, -1)} className="h-14 w-14 rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronUp /></Button>
