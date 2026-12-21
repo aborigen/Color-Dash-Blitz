@@ -1,21 +1,21 @@
-# Color Dash Blitz ⚡️
 
-Color Dash Blitz is a fast-paced, hyper-casual color matching game built for the web. Test your reflexes as you match target colors against a ticking clock, featuring dynamic difficulty and AI-powered color insights.
+# Color Push Blitz ⚡️
+
+Color Push Blitz is a vibrant, grid-based logic puzzle game inspired by Sokoban. Navigate colorful rooms, push blocks onto their matching targets, and test your spatial reasoning across increasingly difficult levels.
 
 ## 🚀 Features
 
-- **Fast-Paced Gameplay**: High-intensity matching that tests your speed and precision.
-- **Dynamic Difficulty**: The game scales from 3 to 12 color choices with an accelerating timer.
-- **AI Color Facts**: Receive unique color theory facts after every game session.
-- **Immersive Audio**: Built-in audio synthesizer for platform-compliant sound effects.
-- **Responsive Design**: Optimized for a perfect "no-scroll" experience on all screens.
-- **Static Export**: Fully compatible with static hosting (GitHub Pages, Vercel, etc.).
+- **Grid-Based Puzzles**: classic Sokoban-style mechanics with a colorful modern twist.
+- **Vibrant Aesthetic**: High-contrast visuals optimized for OLED screens and dark mode.
+- **AI Color Trivia**: Learn fascinating color theory facts after clearing all challenges.
+- **Immersive Audio**: Built-in audio synthesizer for satisfying movement and puzzle-clear effects.
+- **Mobile First**: Adaptive layouts for portrait and landscape, featuring on-screen touch controls.
 
 ## 🛠 Tech Stack
 
 - **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
-- **AI Implementation**: [Genkit](https://firebase.google.com/docs/genkit)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **AI**: [Genkit](https://firebase.google.com/docs/genkit)
 - **UI Components**: [ShadCN UI](https://ui.shadcn.com/)
 - **Audio**: Web Audio API (Internal Synthesizer)
 
@@ -35,7 +35,6 @@ Color Dash Blitz is a fast-paced, hyper-casual color matching game built for the
    ```bash
    npm run archive
    ```
-   This will generate a date-stamped archive (e.g., `game-2024-05-26.zip`) in the root directory.
 
 ## 📄 License
 

@@ -1,85 +1,35 @@
+
 export type Language = 'en' | 'ru';
 
 export const translations = {
   en: {
-    title: "Color Dash",
+    title: "Color Push",
     titleSuffix: "Blitz",
-    subtitle: "The Ultimate Matcher",
-    welcome: "Welcome back,",
-    playNow: "PLAY NOW",
-    startBlitzing: "START BLITZING",
-    leaderboards: "LEADERBOARDS",
-    quickReflex: "QUICK REFLEX",
-    matchThis: "MATCH THIS COLOR",
-    blitzOver: "BLITZ OVER!",
-    finalScore: "FINAL SCORE",
-    colorFact: "COLOR FACT",
-    retryBlitz: "RETRY BLITZ",
+    subtitle: "Logic Puzzle Arcade",
+    playNow: "START PUZZLE",
+    blitzOver: "VICTORY!",
     mainMenu: "MAIN MENU",
-    factFallback: "Color theory is the art and science of how colors interact!",
-    topPlayers: "TOP 5 BLITZERS",
-    rank: "RANK",
-    scoreLabel: "SCORE",
+    colorFact: "COLOR TRIVIA",
     loading: "LOADING...",
-    noData: "NO DATA YET",
-    colors: {
-      'Red': 'Red',
-      'Blue': 'Blue',
-      'Green': 'Green',
-      'Yellow': 'Yellow',
-      'Cyan': 'Cyan',
-      'Magenta': 'Magenta',
-      'Orange': 'Orange',
-      'Purple': 'Purple',
-      'Coral': 'Coral',
-      'Fuchsia': 'Fuchsia',
-      'Teal': 'Teal',
-      'Gold': 'Gold',
-    }
+    moves: "MOVES",
+    reset: "RESET",
+    level: "LEVEL"
   },
   ru: {
     title: "Цветной",
-    titleSuffix: "Блиц",
-    subtitle: "Ультимативный Матчер",
-    welcome: "С возвращением,",
-    playNow: "ИГРАТЬ",
-    startBlitzing: "НАЧАТЬ БЛИЦ",
-    leaderboards: "ЛИДЕРЫ",
-    quickReflex: "РЕАКЦИЯ",
-    matchThis: "НАЙДИ ЭТОТ ЦВЕТ",
-    blitzOver: "БЛИЦ ОКОНЧЕН!",
-    finalScore: "ФИНАЛЬНЫЙ СЧЕТ",
-    colorFact: "ФАКТ О ЦВЕТЕ",
-    retryBlitz: "ПОВТОРИТЬ",
+    titleSuffix: "Толкач",
+    subtitle: "Логическая Аркада",
+    playNow: "НАЧАТЬ",
+    blitzOver: "ПОБЕДА!",
     mainMenu: "В МЕНЮ",
-    factFallback: "Теория цвета — это искусство и наука о взаимодействии цветов!",
-    topPlayers: "ТОП-5 ИГРОКОВ",
-    rank: "МЕСТО",
-    scoreLabel: "СЧЕТ",
+    colorFact: "ФАКТ О ЦВЕТЕ",
     loading: "ЗАГРУЗКА...",
-    noData: "ДАННЫХ НЕТ",
-    colors: {
-      'Red': 'Красный',
-      'Blue': 'Синий',
-      'Green': 'Зеленый',
-      'Yellow': 'Желтый',
-      'Cyan': 'Голубой',
-      'Magenta': 'Пурпурный',
-      'Orange': 'Оранжевый',
-      'Purple': 'Фиолетовый',
-      'Coral': 'Коралловый',
-      'Fuchsia': 'Фуксия',
-      'Teal': 'Бирюзовый',
-      'Gold': 'Золотой',
-    }
+    moves: "ХОДЫ",
+    reset: "СБРОС",
+    level: "УРОВЕНЬ"
   }
 };
 
 export function t(lang: Language, key: keyof typeof translations['en']): string {
-  return translations[lang][key] as string;
-}
-
-export function tColor(lang: Language, colorName: string): string {
-  const colors = translations[lang].colors as Record<string, string>;
-  return colors[colorName] || colorName;
+  return translations[lang][key] || translations['en'][key];
 }
