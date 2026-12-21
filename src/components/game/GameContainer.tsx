@@ -38,17 +38,17 @@ const LEVELS: LevelDef[] = [
     targets: [{ x: 4, y: 1 }],
   },
   {
-    // Level 2: The Corner Turn (Deadlock Prone)
+    // Level 2: Around the Bend (Navigation Required)
     map: [
-      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
-      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
-      ['WALL', 'FLOOR', 'WALL', 'FLOOR', 'WALL'],
-      ['WALL', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
-      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
     playerStart: { x: 1, y: 1 },
-    boxes: [{ x: 2, y: 1 }],
-    targets: [{ x: 3, y: 3 }],
+    boxes: [{ x: 3, y: 3 }],
+    targets: [{ x: 1, y: 3 }],
   },
   {
     // Level 3: Dual Targets
@@ -153,8 +153,6 @@ export default function GameContainer() {
   }, [currentLevel]);
 
   const checkDeadlock = useCallback((currentBoxes: Point[]) => {
-    // A simple deadlock detection for Sokoban:
-    // A level is deadlocked if any box is in a corner (non-target)
     return currentBoxes.some(box => {
       const isOnTarget = currentLevel.targets.some(t => t.x === box.x && t.y === box.y);
       if (isOnTarget) return false;
@@ -164,7 +162,6 @@ export default function GameContainer() {
       const left = currentLevel.map[box.y]?.[box.x - 1] === 'WALL';
       const right = currentLevel.map[box.y]?.[box.x + 1] === 'WALL';
 
-      // If the box is in a corner of walls, it's stuck.
       if ((up && left) || (up && right) || (down && left) || (down && right)) {
         return true;
       }
