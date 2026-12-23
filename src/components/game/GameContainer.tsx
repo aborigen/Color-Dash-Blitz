@@ -162,25 +162,25 @@ const PlayerSprite = () => {
   }, []);
 
   return (
-    <div className="relative w-4/5 h-4/5 bg-foreground rounded-xl shadow-xl flex flex-col items-center justify-center overflow-hidden animate-sprite-wobble border-2 border-white/10">
+    <div className="relative w-full h-full bg-foreground rounded-lg sm:rounded-xl shadow-xl flex flex-col items-center justify-center overflow-hidden animate-sprite-wobble border-2 border-white/10">
       <div className={cn(
         "absolute inset-0 bg-gradient-to-br from-white/20 to-transparent pointer-events-none",
         frame % 2 === 0 ? "opacity-40" : "opacity-10"
       )} />
       
-      <div className="flex gap-1.5 mb-1.5 z-10">
+      <div className="flex gap-1 mb-1.5 z-10">
         <div className={cn(
-          "w-1.5 h-1.5 bg-background rounded-full transition-all duration-150",
+          "w-1 h-1 sm:w-1.5 sm:h-1.5 bg-background rounded-full transition-all duration-150",
           frame === 2 ? "scale-y-[0.2] mt-1" : "scale-100"
         )} />
         <div className={cn(
-          "w-1.5 h-1.5 bg-background rounded-full transition-all duration-150",
+          "w-1 h-1 sm:w-1.5 sm:h-1.5 bg-background rounded-full transition-all duration-150",
           frame === 2 ? "scale-y-[0.2] mt-1" : "scale-100"
         )} />
       </div>
 
       <Zap className={cn(
-        "absolute -bottom-1 -right-1 w-4 h-4 text-primary transition-all duration-300 transform",
+        "absolute -bottom-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 text-primary transition-all duration-300 transform",
         frame === 1 || frame === 3 ? "opacity-100 scale-100 rotate-12" : "opacity-0 scale-50 rotate-0"
       )} />
     </div>
@@ -483,12 +483,12 @@ export default function GameContainer() {
                     >
                       {isTarget && !isBox && <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-secondary/40 animate-pulse" />}
                       {isBox && (
-                        <div className={`w-4/5 h-4/5 rounded-lg sm:rounded-xl shadow-lg transition-transform ${isTarget ? 'bg-secondary' : 'bg-primary'} animate-in zoom-in-50 duration-300 flex items-center justify-center`}>
+                        <div className={`w-[92%] h-[92%] rounded-lg sm:rounded-xl shadow-lg transition-transform ${isTarget ? 'bg-secondary' : 'bg-primary'} animate-in zoom-in-50 duration-300 flex items-center justify-center`}>
                            <div className="w-1/2 h-1/2 border-2 border-white/30 rounded-md" />
                         </div>
                       )}
                       {isPlayer && (
-                        <div className="w-full h-full flex items-center justify-center z-10 animate-in zoom-in-75 duration-200">
+                        <div className="w-[92%] h-[92%] flex items-center justify-center z-10 animate-in zoom-in-75 duration-200">
                            <PlayerSprite />
                         </div>
                       )}
