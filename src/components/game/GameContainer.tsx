@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
@@ -8,6 +7,7 @@ import { t, Language } from '@/lib/i18n';
 import { getRandomFact } from '@/lib/facts';
 import { synth } from '@/lib/audio-synth';
 import { platformSDK } from '@/lib/platform-sdk';
+import { cn } from '@/lib/utils';
 
 type GameState = 'START' | 'LEVEL_SELECT' | 'PLAYING' | 'GAMEOVER';
 
@@ -21,29 +21,22 @@ interface Point {
 interface LevelDef {
   map: TileType[][];
   playerStart: Point;
-  boxes: Point[]; // These are the Red Bricks
+  boxes: Point[]; 
   targets: Point[];
 }
 
-/**
- * EDIT LEVELS HERE
- * x: horizontal position (from left)
- * y: vertical position (from top)
- */
 const LEVELS: LevelDef[] = [
   {
-    // Level 1: The Basics (Straight Push)
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
     playerStart: { x: 1, y: 1 },
-    boxes: [{ x: 2, y: 1 }], // Red Brick position
+    boxes: [{ x: 2, y: 1 }],
     targets: [{ x: 4, y: 1 }],
   },
   {
-    // Level 2: Around the Bend
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
@@ -52,11 +45,10 @@ const LEVELS: LevelDef[] = [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
     playerStart: { x: 1, y: 1 },
-    boxes: [{ x: 3, y: 3 }], // Red Brick position
+    boxes: [{ x: 3, y: 3 }],
     targets: [{ x: 1, y: 3 }],
   },
   {
-    // Level 3: Dual Targets
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
@@ -65,11 +57,10 @@ const LEVELS: LevelDef[] = [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
     playerStart: { x: 3, y: 2 },
-    boxes: [{ x: 2, y: 1 }, { x: 4, y: 1 }], // Red Bricks positions
+    boxes: [{ x: 2, y: 1 }, { x: 4, y: 1 }],
     targets: [{ x: 1, y: 1 }, { x: 5, y: 1 }],
   },
   {
-    // Level 4: The Obstacle Course
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'WALL', 'FLOOR', 'FLOOR', 'WALL'],
@@ -83,7 +74,6 @@ const LEVELS: LevelDef[] = [
     targets: [{ x: 1, y: 3 }, { x: 5, y: 3 }],
   },
   {
-    // Level 5: The Masterpiece
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
@@ -98,7 +88,6 @@ const LEVELS: LevelDef[] = [
     targets: [{ x: 3, y: 3 }],
   },
   {
-    // Level 6: The Corner Shop
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
@@ -111,7 +100,6 @@ const LEVELS: LevelDef[] = [
     targets: [{ x: 3, y: 1 }, { x: 2, y: 3 }],
   },
   {
-    // Level 7: Bridge Crossing
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
@@ -124,7 +112,6 @@ const LEVELS: LevelDef[] = [
     targets: [{ x: 1, y: 3 }, { x: 6, y: 3 }],
   },
   {
-    // Level 8: Central Hub
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
@@ -139,7 +126,6 @@ const LEVELS: LevelDef[] = [
     targets: [{ x: 2, y: 2 }, { x: 4, y: 2 }, { x: 2, y: 4 }, { x: 4, y: 4 }],
   },
   {
-    // Level 9: Narrow Passage
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'TARGET', 'FLOOR', 'WALL', 'FLOOR', 'TARGET', 'WALL'],
@@ -152,7 +138,6 @@ const LEVELS: LevelDef[] = [
     targets: [{ x: 1, y: 1 }, { x: 5, y: 1 }],
   },
   {
-    // Level 10: Grand Finale
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
@@ -167,6 +152,40 @@ const LEVELS: LevelDef[] = [
     targets: [{ x: 1, y: 1 }, { x: 6, y: 1 }, { x: 1, y: 5 }, { x: 6, y: 5 }],
   }
 ];
+
+const PlayerSprite = () => {
+  const [frame, setFrame] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setFrame(f => (f + 1) % 4), 250);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div className="relative w-4/5 h-4/5 bg-foreground rounded-xl shadow-xl flex flex-col items-center justify-center overflow-hidden animate-sprite-wobble border-2 border-white/10">
+      <div className={cn(
+        "absolute inset-0 bg-gradient-to-br from-white/20 to-transparent pointer-events-none",
+        frame % 2 === 0 ? "opacity-40" : "opacity-10"
+      )} />
+      
+      <div className="flex gap-1.5 mb-1.5 z-10">
+        <div className={cn(
+          "w-1.5 h-1.5 bg-background rounded-full transition-all duration-150",
+          frame === 2 ? "scale-y-[0.2] mt-1" : "scale-100"
+        )} />
+        <div className={cn(
+          "w-1.5 h-1.5 bg-background rounded-full transition-all duration-150",
+          frame === 2 ? "scale-y-[0.2] mt-1" : "scale-100"
+        )} />
+      </div>
+
+      <Zap className={cn(
+        "absolute -bottom-1 -right-1 w-4 h-4 text-primary transition-all duration-300 transform",
+        frame === 1 || frame === 3 ? "opacity-100 scale-100 rotate-12" : "opacity-0 scale-50 rotate-0"
+      )} />
+    </div>
+  );
+};
 
 export default function GameContainer() {
   const [gameState, setGameState] = useState<GameState>('START');
@@ -337,7 +356,6 @@ export default function GameContainer() {
     <div className="flex flex-col items-center justify-between h-[100dvh] w-full p-4 relative overflow-hidden bg-background select-none transition-colors duration-500">
       <div className="absolute top-0 left-0 w-full h-full bg-blur-dot opacity-[0.03] pointer-events-none" />
       
-      {/* Header Bar */}
       <div className="w-full flex justify-between items-center z-20 max-w-5xl mx-auto mb-2">
         <div className="flex gap-2">
           {(gameState === 'START' || gameState === 'LEVEL_SELECT') && (
@@ -368,7 +386,6 @@ export default function GameContainer() {
         </div>
       </div>
 
-      {/* Main Content Area */}
       <div className="flex-1 w-full flex flex-col items-center justify-center overflow-hidden">
         
         {gameState === 'START' && (
@@ -429,7 +446,6 @@ export default function GameContainer() {
 
         {gameState === 'PLAYING' && (
           <div className={`flex flex-col landscape:flex-row items-center justify-center gap-8 landscape:gap-16 w-full max-w-6xl transition-all ${feedback === 'ERROR' || feedback === 'STUCK' ? 'game-shake' : ''}`}>
-            {/* The Game Grid */}
             <div 
               className="grid gap-1 bg-white/20 dark:bg-white/5 p-2 rounded-2xl border border-white/40 shadow-2xl relative"
               style={{ 
@@ -472,8 +488,8 @@ export default function GameContainer() {
                         </div>
                       )}
                       {isPlayer && (
-                        <div className="w-4/5 h-4/5 bg-foreground rounded-full shadow-xl flex items-center justify-center animate-in zoom-in-75 duration-200 z-10">
-                          <Zap className="w-1/2 h-1/2 text-background fill-current" />
+                        <div className="w-full h-full flex items-center justify-center z-10 animate-in zoom-in-75 duration-200">
+                           <PlayerSprite />
                         </div>
                       )}
                     </div>
@@ -482,7 +498,6 @@ export default function GameContainer() {
               )}
             </div>
 
-            {/* Controls Side */}
             <div className="flex flex-col items-center gap-6">
               <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 <div />
@@ -526,7 +541,6 @@ export default function GameContainer() {
 
       </div>
 
-      {/* Footer Branding (Hidden in small landscape to save space) */}
       <div className="w-full flex justify-center py-2 landscape:hidden">
          <p className="text-[10px] font-black uppercase tracking-[0.5em] opacity-20">Color Push Blitz</p>
       </div>

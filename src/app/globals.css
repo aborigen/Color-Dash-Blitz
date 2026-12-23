@@ -77,6 +77,16 @@
   animation: pulse-glow 1s ease-in-out infinite;
 }
 
+.animate-sprite-wobble {
+  animation: sprite-wobble 0.8s ease-in-out infinite;
+}
+
+@keyframes sprite-wobble {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.05) rotate(2deg) translateY(-2px); }
+  75% { transform: scale(0.95) rotate(-2deg); }
+}
+
 @keyframes shake {
   10%, 90% { transform: translate3d(-1px, 0, 0); }
   20%, 80% { transform: translate3d(2px, 0, 0); }
