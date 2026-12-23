@@ -479,9 +479,13 @@ export default function GameContainer() {
                         tile === 'WALL' 
                           ? 'bg-slate-300 dark:bg-slate-700 shadow-inner' 
                           : 'bg-white/30 dark:bg-black/20'
-                      } ${isTarget ? 'border-2 border-secondary/50 border-dashed bg-secondary/5' : ''}`}
+                      }`}
                     >
-                      {isTarget && !isBox && <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-secondary/40 animate-pulse" />}
+                      {isTarget && !isBox && (
+                        <div className="w-[92%] h-[92%] rounded-lg sm:rounded-xl border-4 border-secondary/30 border-dashed animate-pulse flex items-center justify-center">
+                           <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-secondary/40" />
+                        </div>
+                      )}
                       {isBox && (
                         <div className={`w-[92%] h-[92%] rounded-lg sm:rounded-xl shadow-lg transition-transform ${isTarget ? 'bg-secondary' : 'bg-primary'} animate-in zoom-in-50 duration-300 flex items-center justify-center`}>
                            <div className="w-1/2 h-1/2 border-2 border-white/30 rounded-md" />
