@@ -102,15 +102,15 @@ const LEVELS: LevelDef[] = [
   },
   {
     map: [
-      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
-      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
-      ['WALL', 'FLOOR', 'WALL', 'WALL', 'WALL', 'WALL', 'FLOOR', 'WALL'],
-      ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
-      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
-    playerStart: { x: 1, y: 1 },
-    boxes: [{ x: 3, y: 1 }, { x: 4, y: 1 }],
-    targets: [{ x: 1, y: 3 }, { x: 6, y: 3 }],
+    playerStart: { x: 4, y: 3 },
+    boxes: [{ x: 3, y: 1 }, { x: 5, y: 1 }],
+    targets: [{ x: 1, y: 1 }, { x: 7, y: 1 }],
   },
   {
     map: [
