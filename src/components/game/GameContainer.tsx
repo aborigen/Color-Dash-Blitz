@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
@@ -162,7 +163,7 @@ const PlayerSprite = () => {
   }, []);
 
   return (
-    <div className="relative w-full h-full bg-foreground rounded-lg sm:rounded-xl shadow-md flex flex-col items-center justify-center overflow-hidden animate-sprite-wobble border-2 border-white/10">
+    <div className="relative w-full h-full bg-foreground rounded-lg sm:rounded-xl shadow-md flex flex-col items-center justify-center overflow-hidden animate-sprite-wobble border-2 border-white/10 aspect-square">
       <div className={cn(
         "absolute inset-0 bg-gradient-to-br from-white/20 to-transparent pointer-events-none",
         frame % 2 === 0 ? "opacity-40" : "opacity-10"
@@ -479,20 +480,20 @@ export default function GameContainer() {
                         tile === 'WALL' 
                           ? 'bg-slate-300 dark:bg-slate-700 shadow-inner' 
                           : 'bg-white/30 dark:bg-black/20'
-                      }`}
+                      } aspect-square`}
                     >
                       {isTarget && !isBox && (
-                        <div className="w-[85%] h-[85%] rounded-lg sm:rounded-xl border-4 border-secondary/30 border-dashed animate-pulse flex items-center justify-center">
+                        <div className="w-[85%] aspect-square rounded-lg sm:rounded-xl border-4 border-secondary/30 border-dashed animate-pulse flex items-center justify-center">
                            <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-secondary/40" />
                         </div>
                       )}
                       {isBox && (
-                        <div className={`w-[85%] h-[85%] rounded-lg sm:rounded-xl shadow-md transition-all duration-300 flex items-center justify-center animate-in zoom-in-50 ${isTarget ? 'bg-secondary' : 'bg-primary'}`}>
+                        <div className={`w-[85%] aspect-square rounded-lg sm:rounded-xl shadow-md transition-all duration-300 flex items-center justify-center animate-in zoom-in-50 ${isTarget ? 'bg-secondary' : 'bg-primary'}`}>
                            <div className="w-1/2 h-1/2 border-2 border-white/30 rounded-md" />
                         </div>
                       )}
                       {isPlayer && (
-                        <div className="w-[85%] h-[85%] flex items-center justify-center z-10 animate-in zoom-in-75 duration-200">
+                        <div className="w-[85%] aspect-square flex items-center justify-center z-10 animate-in zoom-in-75 duration-200">
                            <PlayerSprite />
                         </div>
                       )}
