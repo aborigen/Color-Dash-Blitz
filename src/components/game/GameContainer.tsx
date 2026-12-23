@@ -104,7 +104,7 @@ const LEVELS: LevelDef[] = [
     map: [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
-      ['WALL', 'FLOOR', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'WALL', 'FLOOR', 'WALL', 'WALL', 'FLOOR', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
@@ -131,7 +131,7 @@ const LEVELS: LevelDef[] = [
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
       ['WALL', 'TARGET', 'FLOOR', 'WALL', 'FLOOR', 'TARGET', 'WALL'],
       ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
-      ['WALL', 'FLOOR', 'FLOOR', 'WALL', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
       ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
     ],
     playerStart: { x: 1, y: 2 },
