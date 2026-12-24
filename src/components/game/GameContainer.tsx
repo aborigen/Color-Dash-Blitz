@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
@@ -397,6 +396,17 @@ export default function GameContainer() {
           )}
         </div>
         <div className="flex gap-2">
+          {gameState === 'PLAYING' && (
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={() => startLevel(levelIndex)} 
+              className="rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md h-9 w-9 shadow-xl border border-white/20"
+              title={t(lang, 'reset')}
+            >
+              <RotateCcw className="w-4 h-4 text-primary" />
+            </Button>
+          )}
           <Button variant="ghost" size="icon" onClick={() => setIsDark(!isDark)} className="rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md h-9 w-9 shadow-xl border border-white/20">
             {isDark ? <Sun className="w-4 h-4 text-yellow-500" /> : <Moon className="w-4 h-4 text-slate-700" />}
           </Button>
@@ -527,12 +537,6 @@ export default function GameContainer() {
                 <Button variant="secondary" onClick={() => move(-1, 0)} className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronLeft /></Button>
                 <Button variant="secondary" onClick={() => move(0, 1)} className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronDown /></Button>
                 <Button variant="secondary" onClick={() => move(1, 0)} className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronRight /></Button>
-              </div>
-
-              <div className="flex gap-2">
-                <Button variant="outline" onClick={() => startLevel(levelIndex)} className="rounded-full flex gap-2 border-2 px-6 h-10">
-                  <RotateCcw className="w-4 h-4" /> {t(lang, 'reset')}
-                </Button>
               </div>
             </div>
           </div>

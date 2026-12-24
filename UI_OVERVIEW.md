@@ -9,7 +9,7 @@ Color Dash Blitz utilizes a "Hyper-Casual Arcade" aesthetic. The UI is designed 
 ### 1. Navigation & Header
 - **Top-Left Access**: The "Back to Menu" button is consistently located in the top-left corner during Level Select, Gameplay, and Game Over states.
 - **HUD (Heads-Up Display)**: Displays the current level and move count in the top-left area during active gameplay.
-- **Utility Buttons**: Theme (Dark/Light) and Mute toggles are positioned in the top-right for quick access.
+- **Utility Buttons**: Theme (Dark/Light), Mute, and **Reset** toggles are positioned in the top-right for quick access.
 
 ### 2. The Interaction Grid
 The central focus of the gameplay.
