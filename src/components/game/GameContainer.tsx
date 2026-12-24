@@ -353,17 +353,36 @@ export default function GameContainer() {
     return () => window.removeEventListener('keydown', handleKey);
   }, [move]);
 
+  const handleGoToMenu = useCallback(() => {
+    if (gameState === 'GAMEOVER') {
+      setLevelIndex(0);
+    }
+    setGameState('START');
+  }, [gameState]);
+
   return (
     <div className="flex flex-col items-center justify-between h-[100dvh] w-full p-4 relative overflow-hidden bg-background select-none transition-colors duration-500">
       <div className="absolute top-0 left-0 w-full h-full bg-blur-dot opacity-[0.03] pointer-events-none" />
       
       <div className="w-full flex justify-between items-center z-20 max-w-5xl mx-auto mb-2">
-        <div className="flex gap-2">
-          {(gameState === 'START' || gameState === 'LEVEL_SELECT') && (
+        <div className="flex gap-2 items-center">
+          {gameState !== 'START' && (
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={handleGoToMenu} 
+              className="rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md h-9 w-9 shadow-xl border border-white/20"
+            >
+              <ArrowLeft className="w-4 h-4 text-primary" />
+            </Button>
+          )}
+          
+          {gameState === 'START' && (
             <Button variant="ghost" size="sm" onClick={() => setLang(l => l === 'en' ? 'ru' : 'en')} className="rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md h-9 px-4 shadow-xl border border-white/20 font-bold text-xs flex gap-2 uppercase">
               <Languages className="w-4 h-4 text-secondary" /> {lang}
             </Button>
           )}
+          
           {gameState === 'PLAYING' && (
             <div className="flex gap-2">
               <div className="bg-white/70 dark:bg-white/10 backdrop-blur-md px-3 py-2 rounded-2xl shadow-xl flex items-center gap-2 border border-primary/20">
@@ -439,9 +458,6 @@ export default function GameContainer() {
                  ))}
                </div>
              </div>
-             <Button variant="ghost" onClick={() => setGameState('START')} className="flex gap-2 font-bold h-10">
-                <ArrowLeft className="w-4 h-4" /> {t(lang, 'back')}
-             </Button>
           </div>
         )}
 
@@ -517,9 +533,6 @@ export default function GameContainer() {
                 <Button variant="outline" onClick={() => startLevel(levelIndex)} className="rounded-full flex gap-2 border-2 px-6 h-10">
                   <RotateCcw className="w-4 h-4" /> {t(lang, 'reset')}
                 </Button>
-                <Button variant="ghost" onClick={() => setGameState('START')} className="rounded-full flex gap-2 px-6 h-10">
-                  {t(lang, 'mainMenu')}
-                </Button>
               </div>
             </div>
           </div>
@@ -538,9 +551,6 @@ export default function GameContainer() {
                 </div>
               )}
             </div>
-            <Button onClick={() => { setGameState('START'); setLevelIndex(0); }} className="h-16 px-10 text-xl font-black bg-primary rounded-2xl shadow-[0_6px_0_rgb(185,28,28)] active:translate-y-1 active:shadow-none transition-all">
-              {t(lang, 'mainMenu')}
-            </Button>
           </div>
         )}
 
