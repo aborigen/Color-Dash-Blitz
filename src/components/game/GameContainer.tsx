@@ -504,7 +504,7 @@ export default function GameContainer() {
             </div>
 
             <div className="flex flex-col items-center gap-6">
-              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 landscape:hidden">
                 <div />
                 <Button variant="secondary" onClick={() => move(0, -1)} className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl shadow-lg border-b-4 border-slate-300 active:border-b-0 active:translate-y-1"><ChevronUp /></Button>
                 <div />
