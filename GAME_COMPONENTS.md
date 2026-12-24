@@ -28,14 +28,21 @@ A custom implementation of the **Web Audio API** to ensure 100% platform compati
 ## 🌍 3. Internationalization (`src/lib/i18n.ts`)
 A lightweight, typed translation system supporting English (`en`) and Russian (`ru`).
 
-- **UI Strings**: Maps standard gaming terms like "Start", "Reset", and "Victory" to localized equivalents.
-- **Contextual Help**: Provides translated instructions for the "How to Play" section on the main menu.
+## 🛠 4. Tech Stack Choice: React vs. Phaser.js
+While Phaser.js is a dedicated game engine, **Color Dash Blitz** uses a pure React/DOM approach for several strategic reasons:
 
-## 🤖 4. AI & Static Logic
-- **Genkit AI Flow (`src/ai/flows/ai-created-color-fact-flow.ts`)**: Used during development to design the library of color facts.
-- **Static Facts (`src/lib/facts.ts`)**: The app relies on this library of pre-compiled facts to ensure zero runtime server dependency, making it perfect for static hosting on multiple platforms.
+### React/DOM (Current)
+- **Zero Engine Overhead**: No ~1MB engine bundle, resulting in near-instant load times for hyper-casual play.
+- **Declarative Logic**: The grid is treated as a 2D array of state, which is naturally handled by React's rendering cycle.
+- **UI Flexibility**: Menus and overlays use **ShadCN UI**, which is far more accessible and easier to style than Canvas-based UI.
+- **Responsiveness**: Tailwind CSS handles complex layout shifts (Portrait vs. Landscape) more natively than a fixed-width Canvas.
+
+### What Phaser.js would bring
+- **Particle Systems**: Easier implementation of "Blitz" energy effects and sparks.
+- **Dedicated Game Loop**: Constant 60FPS updates independent of React's state-diffing.
+- **Camera Effects**: Native support for pans, zooms, and complex screen shakes.
+- **Sprite Sheets**: Native handling of multi-frame character animations via JSON metadata.
 
 ## 📱 5. UI & Styling (`src/app/globals.css`)
-- **Dynamic Viewports**: Uses `dvh` units to ensure the game occupies the exact visible space on mobile browsers, even when address bars appear or disappear.
+- **Dynamic Viewports**: Uses `dvh` units to ensure the game occupies the exact visible space on mobile browsers.
 - **Tactile Grid**: The grid buttons and tiles use CSS transitions and custom shadow states to simulate a responsive, physical game board.
-- **Orientation Awareness**: Responsive Tailwind classes adjust the layout automatically for portrait and landscape viewing.
