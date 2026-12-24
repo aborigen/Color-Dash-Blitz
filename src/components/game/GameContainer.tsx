@@ -150,6 +150,137 @@ const LEVELS: LevelDef[] = [
     playerStart: { x: 1, y: 3 },
     boxes: [{ x: 3, y: 3 }, { x: 4, y: 3 }, { x: 3, y: 1 }, { x: 4, y: 5 }],
     targets: [{ x: 1, y: 1 }, { x: 6, y: 1 }, { x: 1, y: 5 }, { x: 6, y: 5 }],
+  },
+  {
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'TARGET', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 1 },
+    boxes: [{ x: 2, y: 2 }],
+    targets: [{ x: 3, y: 3 }],
+  },
+  {
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'FLOOR', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'TARGET', 'TARGET', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 1 },
+    boxes: [{ x: 2, y: 1 }, { x: 4, y: 1 }],
+    targets: [{ x: 3, y: 3 }, { x: 4, y: 3 }],
+  },
+  {
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'WALL', 'FLOOR', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 4, y: 1 },
+    boxes: [{ x: 2, y: 1 }, { x: 5, y: 1 }],
+    targets: [{ x: 1, y: 3 }, { x: 6, y: 3 }],
+  },
+  {
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'TARGET', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'TARGET', 'TARGET', 'TARGET', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'TARGET', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 1 },
+    boxes: [{ x: 3, y: 1 }, { x: 1, y: 3 }, { x: 5, y: 3 }, { x: 3, y: 5 }],
+    targets: [{ x: 3, y: 2 }, { x: 2, y: 3 }, { x: 4, y: 3 }, { x: 3, y: 4 }],
+  },
+  {
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 1 },
+    boxes: [{ x: 4, y: 1 }, { x: 7, y: 1 }],
+    targets: [{ x: 1, y: 3 }, { x: 7, y: 3 }],
+  },
+  {
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'TARGET', 'TARGET', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 1 },
+    boxes: [{ x: 4, y: 1 }, { x: 1, y: 4 }],
+    targets: [{ x: 2, y: 3 }, { x: 3, y: 3 }],
+  },
+  {
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'WALL', 'WALL', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'TARGET', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'TARGET', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 3, y: 3 },
+    boxes: [{ x: 2, y: 1 }, { x: 5, y: 1 }, { x: 2, y: 4 }],
+    targets: [{ x: 1, y: 1 }, { x: 6, y: 1 }, { x: 1, y: 4 }],
+  },
+  {
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'WALL', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'TARGET', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'TARGET', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 1 },
+    boxes: [{ x: 5, y: 1 }, { x: 5, y: 5 }],
+    targets: [{ x: 3, y: 3 }, { x: 3, y: 4 }],
+  },
+  {
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'TARGET', 'FLOOR', 'TARGET', 'FLOOR', 'TARGET', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'TARGET', 'FLOOR', 'TARGET', 'FLOOR', 'TARGET', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 1 },
+    boxes: [{ x: 2, y: 1 }, { x: 4, y: 1 }, { x: 6, y: 1 }, { x: 2, y: 5 }],
+    targets: [{ x: 2, y: 2 }, { x: 4, y: 2 }, { x: 6, y: 2 }, { x: 2, y: 4 }],
+  },
+  {
+    map: [
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'WALL', 'WALL', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'TARGET', 'TARGET', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'TARGET', 'TARGET', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'WALL', 'WALL', 'WALL', 'WALL', 'FLOOR', 'WALL'],
+      ['WALL', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'FLOOR', 'WALL'],
+      ['WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL', 'WALL'],
+    ],
+    playerStart: { x: 1, y: 1 },
+    boxes: [{ x: 6, y: 1 }, { x: 1, y: 6 }, { x: 6, y: 6 }],
+    targets: [{ x: 3, y: 3 }, { x: 4, y: 3 }, { x: 3, y: 4 }],
   }
 ];
 
@@ -453,10 +584,10 @@ export default function GameContainer() {
         )}
 
         {gameState === 'LEVEL_SELECT' && (
-          <div className="flex flex-col items-center justify-center w-full gap-6 animate-in fade-in slide-in-from-bottom-8 duration-500">
+          <div className="flex flex-col items-center justify-center w-full gap-6 animate-in fade-in slide-in-from-bottom-8 duration-500 overflow-y-auto max-h-full py-4 no-scrollbar">
              <div className="text-center">
                <h2 className="text-3xl sm:text-4xl font-black italic uppercase tracking-tighter mb-4">{t(lang, 'selectLevel')}</h2>
-               <div className="grid grid-cols-5 gap-2 sm:gap-3 max-w-sm mx-auto p-2">
+               <div className="grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-3 max-w-md mx-auto p-2">
                  {LEVELS.map((_, idx) => (
                    <Button 
                       key={idx} 
